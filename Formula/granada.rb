@@ -1,9 +1,9 @@
 class Granada < Formula
   desc "Host-native software factory: one-line intent in, merge-ready draft PR out, run from inside your agent CLI"
   homepage "https://github.com/daskinnyman/granada-release"
-  url "https://github.com/daskinnyman/granada-release/releases/download/v0.12.106/granada-0.12.106.tgz"
-  sha256 "82ed33864d2ec1d165f22ab4036267ade5950ffea32ebd7908e8db249c8b6b1e"
-  version "0.12.106"
+  url "https://github.com/daskinnyman/granada-release/releases/download/v0.12.107/granada-0.12.107.tgz"
+  sha256 "192028df745e5b18811e2ed20a63cc795995ba26051f2f0a87730abec3d47d5c"
+  version "0.12.107"
 
   depends_on "node"
 
