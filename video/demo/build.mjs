@@ -80,7 +80,7 @@ const crater = `<svg class="crater" viewBox="0 0 1920 470" fill="none">
     <circle cx="943" cy="180" r="5" stroke="#ffcf5a"/>
   </g>
   <path class="draw" pathLength="1" d="M600 356 H1320" stroke="#ffcf5a" stroke-width="3" stroke-dasharray="1"/>
-  <g class="lbl"><path d="M960 200 L1040 120 H1090" stroke="#7cc8ff" stroke-width="1.5"/><text x="1100" y="116">${T("A · tool stations", "A · 工具工作站")}</text><text class="s" x="1100" y="146">${T("WORKTREE, TESTS, SHIP, MERGE", "WORKTREE、測試、SHIP、MERGE")}</text></g>
+  <g class="lbl"><path d="M960 200 L1020 120 H1050" stroke="#7cc8ff" stroke-width="1.5"/><text x="1060" y="116">${T("A · tool stations", "A · 工具工作站")}</text><text class="s" x="1060" y="146">${T("WORKTREE, TESTS, SHIP, MERGE", "WORKTREE、測試、SHIP、MERGE")}</text></g>
   <g class="lbl"><path d="M1230 300 L1320 330 H1420" stroke="#7cc8ff" stroke-width="1.5"/><text x="1430" y="326">${T("B · agent stations", "B · 代理工作站")}</text><text class="s" x="1430" y="356">${T("your host agent thinks here", "由你的代理思考")}</text></g>
   <g class="lbl"><path d="M960 360 L1010 420 H1180" stroke="#7cc8ff" stroke-width="1.5"/><text x="1190" y="416">${T("C · the track", "C · 產線")}</text><text class="s" x="1190" y="446">${T("fixed order, checked answers", "固定順序，每個答案都要通過檢查")}</text></g>
 </svg>`;
