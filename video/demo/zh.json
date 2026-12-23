@@ -10,20 +10,20 @@
     {
       "id": "scene-2",
       "heading": "輸入一行，產出一個 draft PR。",
-      "narration": "Granada 不自帶模型。它跑在你的 Claude Code、Codex 或 Cursor 裡。代理負責思考，Granada 掌管產線和檢查。",
-      "visual": "圖 02 這是什麼：三個主機框，下方三張編號卡 01 Granada 掌管產線、02 你的代理負責思考、03 工具工作站自動執行"
+      "narration": "Granada 不自帶模型。它跑在你的 Claude Code 或 Cursor 裡。代理負責思考，Granada 掌管產線和檢查。",
+      "visual": "圖 02 這是什麼：兩個主機框，下方三張編號卡 01 Granada 掌管產線、02 你的代理負責思考、03 工具工作站自動執行"
     },
     {
       "id": "scene-3",
-      "heading": "Granada 內建三條產線。",
-      "narration": "它內建三條產線。feature 做新功能，patch 修一個 bug，bootstrap 從零建立新專案。",
-      "visual": "圖 03 產線：feature、patch、bootstrap 三列，各附指令與一串工作站方塊"
+      "heading": "Granada 內建四條產線。",
+      "narration": "它內建四條產線。feature 做新功能，patch 修一個 bug，bootstrap 從零建立新專案，refactor 改寫程式但不改變行為。",
+      "visual": "圖 03 產線：feature、patch、bootstrap、refactor 四列，各附指令與一串工作站方塊"
     },
     {
       "id": "scene-4",
       "heading": "feature 產線，逐站說明。",
-      "narration": "feature 產線有二十八個工作站。從釐清需求、寫規格、做計畫，到在 worktree 實作，最後開出 pull request。",
-      "visual": "圖 04 運作方式：28 站蛇形圖，代理站黃框、工具站藍色虛線框、黃點為由你決定，逐站亮起"
+      "narration": "feature 產線有二十九個工作站。從釐清需求、寫規格、做計畫，到在 worktree 實作，最後開出 pull request。",
+      "visual": "圖 04 運作方式：29 站蛇形圖，代理站黃框、工具站藍色虛線框、黃點為由你決定，逐站亮起"
     },
     {
       "id": "scene-5",
@@ -34,13 +34,13 @@
     {
       "id": "scene-6",
       "heading": "每個決定都只看一頁。",
-      "narration": "需要你決定的地方，Granada 只給你一頁。先看風險，再看白話說明、影響範圍和畫面。",
+      "narration": "需要你決定的地方，Granada 只給你一頁。先看風險，再看白話說明、影響範圍，畫面有改時附上截圖。",
       "visual": "圖 06 決定權在你：傾斜的決策頁線稿，六個編號區塊與一張小影響圖"
     },
     {
       "id": "scene-7",
       "heading": "讓你的代理幫你安裝。",
-      "narration": "它還會記錄成本和品質，並從過去的執行學到教訓。現在就把安裝提示貼給你的代理，輸入你的第一個需求。",
+      "narration": "它還會記錄成本和品質，並把重複發生的失敗整理成教訓，由你核准。現在就把安裝提示貼給你的代理，輸入你的第一個需求。",
       "visual": "圖 07 代理安裝：黃框提示詞列與 複製這行 按鈕，下方 /granada-feature 指令，頁尾一句名稱由來"
     }
   ]

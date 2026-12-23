@@ -10,20 +10,20 @@
     {
       "id": "scene-2",
       "heading": "One line in. A draft PR out.",
-      "narration": "Granada does not bring its own model. It runs inside your Claude Code, Codex or Cursor. The agent does the thinking. Granada owns the track and the checks.",
-      "visual": "Sheet 02 what it is: three host boxes, then three numbered cards 01 Granada owns the track, 02 Your agent does the thinking, 03 Tool stations run on their own"
+      "narration": "Granada does not bring its own model. It runs inside your Claude Code or Cursor. The agent does the thinking. Granada owns the track and the checks.",
+      "visual": "Sheet 02 what it is: two host boxes, then three numbered cards 01 Granada owns the track, 02 Your agent does the thinking, 03 Tool stations run on their own"
     },
     {
       "id": "scene-3",
-      "heading": "Three tracks ship with Granada.",
-      "narration": "Three tracks ship with Granada. feature builds a new feature, patch fixes one bug, and bootstrap creates a new project from nothing.",
-      "visual": "Sheet 03 tracks: feature, patch and bootstrap rows, each with its command and a chain of stations"
+      "heading": "Four tracks ship with Granada.",
+      "narration": "Four tracks ship with Granada. feature builds a new feature, patch fixes one bug. bootstrap creates a new project from nothing, and refactor changes code without changing what it does.",
+      "visual": "Sheet 03 tracks: feature, patch, bootstrap and refactor rows, each with its command and a chain of stations"
     },
     {
       "id": "scene-4",
       "heading": "The feature track, station by station.",
-      "narration": "The feature track has twenty-eight stations. It clarifies the intent, writes the spec, makes a plan, builds in a worktree, and finally opens a pull request.",
-      "visual": "Sheet 04 how it works: the 28-station snake, agent stations in yellow, tool stations in dashed blue, yellow dots where you decide, lighting up one by one"
+      "narration": "The feature track has twenty-nine stations. It clarifies the intent, writes the spec, makes a plan, builds in a worktree, and finally opens a pull request.",
+      "visual": "Sheet 04 how it works: the 29-station snake, agent stations in yellow, tool stations in dashed blue, yellow dots where you decide, lighting up one by one"
     },
     {
       "id": "scene-5",
@@ -34,13 +34,13 @@
     {
       "id": "scene-6",
       "heading": "Every decision gets one page.",
-      "narration": "Where you must decide, Granada gives you one page. First the risk, then the change in plain words, what it touches, and the screen.",
+      "narration": "Where you must decide, Granada gives you one page. First the risk, then the change in plain words, what it touches, and a screenshot when a screen changes.",
       "visual": "Sheet 06 you stay in charge: a tilted decision page drawing with six numbered parts and a small impact diagram"
     },
     {
       "id": "scene-7",
       "heading": "Let your agent set it up.",
-      "narration": "It also records cost and quality, and learns lessons from earlier runs. Paste the setup line into your agent now, and type your first intent.",
+      "narration": "It also records cost and quality, and turns repeated failures into lessons that you approve. Paste the setup line into your agent now, and type your first intent.",
       "visual": "Sheet 07 agent setup: yellow prompt line with a Copy line button, the /granada-feature command below, and one line on where the name comes from"
     }
   ]

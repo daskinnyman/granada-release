@@ -1,7 +1,44 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
-const script = JSON.parse(readFileSync("script.json", "utf8"));
+// Usage: node build.mjs <en|zh>, run in out/<lang> (render.sh does this).
+const lang = process.argv[2];
+if (lang !== "en" && lang !== "zh") throw new Error("usage: build.mjs <en|zh>");
+const T = (en, zh) => (lang === "en" ? en : zh);
+const script = JSON.parse(readFileSync(new URL(`./${lang}.json`, import.meta.url), "utf8"));
+const VERSION = "0.12.119";
+
+// Station lists and person stops (lights-on) as in tracks/<track>.yaml at v0.12.119.
+const list = (s) => s.split(" ");
+const TRACKS = {
+  feature: {
+    all: list("clarify propose amigos synthesizer spec-revise formal-model mockup spec-diagram readable-spec change-plan plan-review formal-proof setup implement change-digest test-first-proof test formal-ui ship quality drift accept mutation review impact change-brief merge forge tidy-checkout"),
+    show: list("clarify propose readable-spec change-plan implement review change-brief forge"),
+    stops: list("clarify change-brief"),
+  },
+  patch: {
+    all: list("triage reproduce change-plan plan-review setup slice measure-slice implement change-digest test-first-proof test measure-final ship quality mutation review spec-diagram drift impact change-brief merge forge"),
+    show: list("triage reproduce change-plan implement test review change-brief forge"),
+    stops: list("triage change-brief"),
+  },
+  bootstrap: {
+    all: list("clarify charter architecture amigos synthesizer architecture-revise readable-architecture setup materialize prepare doctor test ship forge"),
+    show: list("clarify charter architecture readable-architecture materialize doctor forge"),
+    stops: list("clarify readable-architecture"),
+  },
+  refactor: {
+    all: list("clarify setup characterize characterize-proof change-plan plan-review implement change-digest test ship differential quality review change-brief merge forge"),
+    show: list("clarify characterize change-plan implement differential review change-brief forge"),
+    stops: list("clarify change-brief"),
+  },
+};
+const TOOL = new Set(list("setup change-digest test-first-proof test ship quality drift mutation impact merge forge tidy-checkout"));
+const WHEN_NEEDED = new Set(list("formal-model formal-proof formal-ui"));
+const FEATURE = TRACKS.feature.all;
+// The narration spells these numbers out: fail here rather than voice a stale one.
+const spoken = JSON.stringify(script);
+if (!spoken.includes(T("twenty-nine stations", "二十九個工作站")) || FEATURE.length !== 29)
+  throw new Error("narration and feature station count differ");
 const PAD = 0.6;
 const r1 = (x) => Math.round(x * 10) / 10;
 const N = script.scenes.length;
@@ -21,11 +58,11 @@ script.scenes.forEach((_, i) => {
 const total = t;
 
 const pad2 = (n) => String(n).padStart(2, "0");
-const fig = (n, label) => `<div class="fig a0"><span>圖 ${pad2(n)} · ${label}</span><i></i></div>`;
+const fig = (n, label) => `<div class="fig a0"><span>${T("SHEET", "圖")} ${pad2(n)} · ${label}</span><i></i></div>`;
 const titleBlock = (n) => `<table class="tb">
-  <tr><td>專案</td><td>GRANADA</td></tr>
-  <tr><td>版本</td><td>V0.12.25</td></tr>
-  <tr><td>圖號</td><td>${pad2(n)} / ${pad2(N)}</td></tr>
+  <tr><td>${T("Project", "專案")}</td><td>GRANADA</td></tr>
+  <tr><td>${T("Release", "版本")}</td><td>V${VERSION}</td></tr>
+  <tr><td>${T("Sheet", "圖號")}</td><td>${pad2(n)} / ${pad2(N)}</td></tr>
 </table>`;
 
 const crater = `<svg class="crater" viewBox="0 0 1920 470" fill="none">
@@ -43,36 +80,36 @@ const crater = `<svg class="crater" viewBox="0 0 1920 470" fill="none">
     <circle cx="943" cy="180" r="5" stroke="#ffcf5a"/>
   </g>
   <path class="draw" pathLength="1" d="M600 356 H1320" stroke="#ffcf5a" stroke-width="3" stroke-dasharray="1"/>
-  <g class="lbl"><path d="M960 200 L1060 120 H1180" stroke="#7cc8ff" stroke-width="1.5"/><text x="1190" y="116">A · 工具工作站</text><text class="s" x="1190" y="146">WORKTREE、測試、SHIP、MERGE</text></g>
-  <g class="lbl"><path d="M1230 290 L1320 240 H1420" stroke="#7cc8ff" stroke-width="1.5"/><text x="1430" y="236">B · 代理工作站</text><text class="s" x="1430" y="266">由你的代理思考</text></g>
-  <g class="lbl"><path d="M960 360 L1010 420 H1180" stroke="#7cc8ff" stroke-width="1.5"/><text x="1190" y="416">C · 產線</text><text class="s" x="1190" y="446">固定順序，每個答案都要通過檢查</text></g>
+  <g class="lbl"><path d="M960 200 L1040 120 H1090" stroke="#7cc8ff" stroke-width="1.5"/><text x="1100" y="116">${T("A · tool stations", "A · 工具工作站")}</text><text class="s" x="1100" y="146">${T("WORKTREE, TESTS, SHIP, MERGE", "WORKTREE、測試、SHIP、MERGE")}</text></g>
+  <g class="lbl"><path d="M1230 300 L1320 330 H1420" stroke="#7cc8ff" stroke-width="1.5"/><text x="1430" y="326">${T("B · agent stations", "B · 代理工作站")}</text><text class="s" x="1430" y="356">${T("your host agent thinks here", "由你的代理思考")}</text></g>
+  <g class="lbl"><path d="M960 360 L1010 420 H1180" stroke="#7cc8ff" stroke-width="1.5"/><text x="1190" y="416">${T("C · the track", "C · 產線")}</text><text class="s" x="1190" y="446">${T("fixed order, checked answers", "固定順序，每個答案都要通過檢查")}</text></g>
 </svg>`;
 
-const FEATURE = [
-  ["clarify", "agent", 1], ["sizing", "agent", 1], ["propose", "agent"], ["amigos", "agent"], ["synthesizer", "agent"],
-  ["spec-revise", "agent"], ["mockup", "agent"], ["readable-spec", "agent", 1], ["spec-diagram", "agent"], ["change-plan", "agent"],
-  ["plan-review", "agent"], ["setup", "tool"], ["implement", "agent"], ["change-digest", "tool"], ["test-first-proof", "tool"],
-  ["test", "tool"], ["accept", "agent"], ["ship", "tool"], ["quality", "tool"], ["mutation", "tool"], ["review", "agent"],
-  ["drift", "tool"], ["ui", "off"], ["impact", "tool"], ["change-brief", "agent"], ["merge", "tool"], ["forge", "tool"],
-  ["tidy-checkout", "tool"],
-];
-const stationGrid = FEATURE.map(([name, kind, human], i) => {
-  const row = Math.floor(i / 7);
-  const k = i % 7;
-  const col = row % 2 === 0 ? k + 1 : 7 - k;
-  const label = kind === "off" ? "tool · off" : kind;
-  return `<div class="st ${kind}" style="grid-row:${row + 1};grid-column:${col}"><span class="no">${pad2(i + 1)} · ${label}</span>${name}${human ? '<b class="dot"></b>' : ""}</div>`;
+const COLS = 6;
+const stationGrid = FEATURE.map((name, i) => {
+  const row = Math.floor(i / COLS);
+  const k = i % COLS;
+  const col = row % 2 === 0 ? k + 1 : COLS - k;
+  const kind = TOOL.has(name) ? "tool" : "agent";
+  const cls = WHEN_NEEDED.has(name) ? "off" : kind;
+  return `<div class="st ${cls}" style="grid-row:${row + 1};grid-column:${col}"><span class="no">${pad2(i + 1)} · ${kind}</span>${name}${TRACKS.feature.stops.includes(name) ? '<b class="dot"></b>' : ""}</div>`;
 }).join("");
 
 const chain = (names, humans = []) =>
   names.map((s) => `<span class="mini${humans.includes(s) ? " h" : ""}">${s}</span>`).join('<span class="ln"></span>');
 
+const trackRow = (name, desc) => {
+  const t = TRACKS[name];
+  return `<div class="track a2"><div class="tn">${name}<code>/granada-${name}</code><p>${desc} ${T(`${t.all.length} stations.`, `${t.all.length} 個工作站。`)}</p></div>
+         <div class="chain">${chain(t.show, t.stops)}<span class="more">… ${t.all.length}</span></div></div>`;
+};
+
 const bodies = [
   // 1
   `<div class="hero">
-     ${fig(1, '總配置圖 · <em>在你的 CLI 裡執行的軟體工廠</em>')}
+     ${fig(1, T("General arrangement · <em>host-native software factory</em>", "總配置圖 · <em>在你的 CLI 裡執行的軟體工廠</em>"))}
      <h1 class="title a1">GRANADA</h1>
-     <p class="sub a2">需求 <span>→</span> DRAFT PULL REQUEST</p>
+     <p class="sub a2">${T("INTENT", "需求")} <span>→</span> DRAFT PULL REQUEST</p>
    </div>
    <svg class="globe a3" viewBox="0 0 200 200" fill="none" stroke="#7cc8ff" stroke-opacity=".55">
      <circle cx="100" cy="100" r="90"/><ellipse cx="100" cy="100" rx="40" ry="90"/><ellipse cx="100" cy="100" rx="75" ry="90"/>
@@ -81,63 +118,74 @@ const bodies = [
    ${crater}`,
   // 2
   `<div class="wrap">
-     ${fig(2, "這是什麼")}
-     <h2 class="h2 a1">輸入一行，產出一個 draft PR。</h2>
-     <div class="hosts a2"><span>Claude Code</span><span>Codex</span><span>Cursor</span></div>
+     ${fig(2, T("What it is", "這是什麼"))}
+     <h2 class="h2 a1">${T("One line in. A draft PR out.", "輸入一行，產出一個 draft PR。")}</h2>
+     <div class="hosts a2"><span>Claude Code</span><span>Cursor</span></div>
      <div class="three">
-       <div class="box a3"><div class="num">01</div><h3>Granada 掌管產線</h3><p>決定下一個工作站、每站交回什麼，以及每個答案必須通過的檢查。</p></div>
-       <div class="box a3"><div class="num">02</div><h3>你的代理負責思考</h3><p>在每個代理工作站寫出答案。沒通過檢查的答案會退回。</p></div>
-       <div class="box a3"><div class="num">03</div><h3>工具工作站自動執行</h3><p>worktree、測試、ship、品質、mutation、drift、merge、forge。</p></div>
+       <div class="box a3"><div class="num">01</div><h3>${T("Granada owns the track", "Granada 掌管產線")}</h3><p>${T("Which station comes next, what each one hands back, and the checks every answer must pass.", "決定下一個工作站、每站交回什麼，以及每個答案必須通過的檢查。")}</p></div>
+       <div class="box a3"><div class="num">02</div><h3>${T("Your agent does the thinking", "你的代理負責思考")}</h3><p>${T("It writes the answer at each agent station. An answer that fails its check goes back.", "在每個代理工作站寫出答案。沒通過檢查的答案會退回。")}</p></div>
+       <div class="box a3"><div class="num">03</div><h3>${T("Tool stations run on their own", "工具工作站自動執行")}</h3><p>${T("Worktree, tests, ship, quality, mutation, drift, merge, forge.", "worktree、測試、ship、品質、mutation、drift、merge、forge。")}</p></div>
      </div>
    </div>`,
   // 3
-  `<div class="wrap tight">
-     ${fig(3, "產線")}
-     <h2 class="h2 a1">Granada 內建三條產線。</h2>
+  `<div class="wrap wide tight">
+     ${fig(3, T("Tracks", "產線"))}
+     <h2 class="h2 a1">${T("Four tracks ship with Granada.", "Granada 內建四條產線。")}</h2>
      <div class="tracks">
-       <div class="track a2"><div class="tn">feature<code>/granada-feature</code></div><p>撰寫規格、審查，然後在 worktree 中實作。28 個工作站。</p>
-         <div class="chain">${chain(["clarify", "sizing", "propose", "readable-spec", "change-plan", "implement", "review", "forge"], ["clarify", "sizing", "readable-spec"])}<span class="more">… 28</span></div></div>
-       <div class="track a2"><div class="tn">patch<code>/granada-patch</code></div><p>修正一個 bug。先重現，才開始修正。19 個工作站。</p>
-         <div class="chain">${chain(["triage", "reproduce", "change-plan", "implement", "test", "review", "forge"], ["triage"])}<span class="more">… 19</span></div></div>
-       <div class="track a2"><div class="tn">bootstrap<code>/granada-bootstrap</code></div><p>從零建立一個專案。大型專案先做骨架。15 個工作站。</p>
-         <div class="chain">${chain(["clarify", "sizing", "charter", "architecture", "materialize", "doctor", "forge"], ["clarify", "sizing", "charter"])}<span class="more">… 15</span></div></div>
+       ${trackRow("feature", T("Writes a spec, reviews it, builds it in a worktree.", "撰寫規格、審查，然後在 worktree 中實作。"))}
+       ${trackRow("patch", T("Fixes one bug. It reproduces the bug before it fixes it.", "修正一個 bug。先重現，才開始修正。"))}
+       ${trackRow("bootstrap", T("A new project from nothing. A large one starts as a skeleton.", "從零建立一個專案。大型專案先做骨架。"))}
+       ${trackRow("refactor", T("Changes code without changing what it does.", "改寫程式，但不改變行為。"))}
      </div>
    </div>`,
   // 4
   `<div class="wrap wide tight">
-     ${fig(4, "運作方式")}
-     <h2 class="h2 a1">feature 產線，逐站說明。</h2>
+     ${fig(4, T("How it works", "運作方式"))}
+     <h2 class="h2 a1">${T("The feature track, station by station.", "feature 產線，逐站說明。")}</h2>
      <div class="board a2"><div class="grid7">${stationGrid}</div></div>
-     <div class="legend a3"><span><i class="lg agent"></i>代理工作站</span><span><i class="lg tool"></i>工具工作站</span><span><b class="dot inl"></b>由你決定</span><span><i class="lg off"></i>預設關閉（ui）</span></div>
+     <div class="legend a3"><span><i class="lg agent"></i>${T("agent station", "代理工作站")}</span><span><i class="lg tool"></i>${T("tool station", "工具工作站")}</span><span><b class="dot inl"></b>${T("you decide here (lights-on)", "由你決定（lights-on）")}</span><span><i class="lg off"></i>${T("only when the change needs it", "改動需要時才跑")}</span></div>
    </div>`,
   // 5
-  `<div class="wrap">
-     ${fig(5, "檢查")}
-     <h2 class="h2 a1">每個答案都要通過檢查。</h2>
+  `<div class="wrap wide tight">
+     ${fig(5, T("Checks", "檢查"))}
+     <h2 class="h2 a1">${T("Every answer must pass its checks.", "每個答案都要通過檢查。")}</h2>
      <div class="checks">
-       ${[
-         ["schema", "結構化輸出", "每站交回的檔案都要符合 zod schema"],
-         ["test-first-proof", "測試先行證明", "測試必須先在舊程式碼上失敗"],
-         ["test · ship", "測試與 ship 檢查", "lint、typecheck、test、build"],
-         ["mutation", "Mutation 測試", "只對這次改動的行做突變"],
-         ["review", "程式審查", "正確性、安全、規格符合度、測試品質"],
-         ["drift", "範圍漂移", "改動不能超出計畫的範圍"],
-       ]
+       ${T(
+         [
+           ["schema", "Structured output", "Every file a station hands back must fit its zod schema"],
+           ["test-first-proof", "Test-first proof", "The tests must fail on the old code first"],
+           ["test · ship", "Tests and ship checks", "lint, typecheck, test, build"],
+           ["mutation", "Mutation testing", "Mutates only the lines this change touched"],
+           ["review", "Code review", "Correctness, security, spec conformance, test quality"],
+           ["drift", "Scope drift", "The change must stay inside the planned scope"],
+         ],
+         [
+           ["schema", "結構化輸出", "每站交回的檔案都要符合 zod schema"],
+           ["test-first-proof", "測試先行證明", "測試必須先在舊程式碼上失敗"],
+           ["test · ship", "測試與 ship 檢查", "lint、typecheck、test、build"],
+           ["mutation", "Mutation 測試", "只對這次改動的行做突變"],
+           ["review", "程式審查", "正確性、安全、規格符合度、測試品質"],
+           ["drift", "範圍漂移", "改動不能超出計畫的範圍"],
+         ],
+       )
          .map(([k, a, b]) => `<div class="ck"><span class="ckk">${k}</span><span class="cka">${a}</span><span class="ckb">${b}</span><span class="pass">PASS</span></div>`)
          .join("")}
      </div>
-     <p class="warnline">沒通過 <span>→</span> 退回給代理，修好再走</p>
+     <p class="warnline">${T("Fails", "沒通過")} <span>→</span> ${T("back to the agent, fix it, then go on", "退回給代理，修好再走")}</p>
    </div>`,
   // 6
   `<div class="wrap split6">
      <div class="left">
-       ${fig(6, "決定權在你")}
-       <h2 class="h2 a1">每個決定都<br/>只看一頁。</h2>
-       <p class="lead a2">產線會在幾個點停下來等你：clarify、sizing、readable spec，patch 的 triage，bootstrap 的 charter 和架構。</p>
-       <div class="cmd a3">granada station set feature change-brief --human true</div>
+       ${fig(6, T("You stay in charge", "決定權在你"))}
+       <h2 class="h2 a1">${T("Every decision<br/>gets one page.", "每個決定都<br/>只看一頁。")}</h2>
+       <p class="lead a2">${T("A lights-on run stops for you at a few points: clarify and the final decision page on a feature or refactor, triage and the decision page on a patch, clarify and the architecture on a bootstrap.", "lights-on 的執行會在幾個點停下來等你：feature 和 refactor 是 clarify 和最後的決策頁，patch 是 triage 和決策頁，bootstrap 是 clarify 和架構。")}</p>
+       <div class="cmd a3">granada station set feature<br/>change-brief --human false</div>
      </div>
      <div class="sheet a2">
-       ${["這個決定的風險", "用白話說明這個改動", "為什麼要改", "會影響哪些地方", "依實作順序列出的改動", "用到的術語解釋"]
+       ${T(
+         ["The decision and its risk", "The change in plain words", "Why it is made", "What it touches", "The change in the order it is built", "The words it uses, explained"],
+         ["這個決定的風險", "用白話說明這個改動", "為什麼要改", "會影響哪些地方", "依實作順序列出的改動", "用到的術語解釋"],
+       )
          .map(
            (s, i) =>
              `<div class="sec"><span class="cn">${i + 1}</span><b>${s}</b>${
@@ -147,27 +195,27 @@ const bodies = [
              }</div>`,
          )
          .join("")}
-       <div class="cap">決策頁 · 僅示意，非實際比例</div>
+       <div class="cap">${T("Decision page · layout, not to scale", "決策頁 · 僅示意，非實際比例")}</div>
      </div>
    </div>`,
   // 7
   `<div class="wrap">
-     ${fig(7, "代理安裝")}
-     <h2 class="h2 a1">讓你的代理幫你安裝。</h2>
-     <p class="lead a2">在儲存庫裡，把這一行貼給你的代理。它會檢查 Node、安裝、host sync、host doctor。</p>
-     <div class="prompt a2"><span>請讀取 https://daskinnyman.github.io/granada-release/zh/setup-prompt.md 並照著步驟執行。</span><b class="copy">複製這行</b></div>
-     <div class="runline a3"><span class="ps">›</span>/granada-feature add a dark mode toggle to the settings page</div>
-     <div class="extras a3"><span>成本報告</span><span>品質報告</span><span>從過去的執行學到教訓</span></div>
-     <p class="foot a4">GRANADA — 名稱取自一座在月球隕石坑裡製造機械的城市。</p>
+     ${fig(7, T("Agent setup", "代理安裝"))}
+     <h2 class="h2 a1">${T("Let your agent set it up.", "讓你的代理幫你安裝。")}</h2>
+     <p class="lead a2">${T("In your repository, paste this line into your agent. It runs the Node check, install, host sync and host doctor.", "在儲存庫裡，把這一行貼給你的代理。它會檢查 Node、安裝、host sync、host doctor。")}</p>
+     <div class="prompt a2"><span>${T("Read https://daskinnyman.github.io/granada-release/setup-prompt.md and follow it.", "請讀取 https://daskinnyman.github.io/granada-release/zh/setup-prompt.md 並照著步驟執行。")}</span><b class="copy">${T("Copy line", "複製這行")}</b></div>
+     <div class="runline a3"><span class="ps">›</span>/granada-feature ${T("add a dark mode toggle to the settings page", "在設定頁加上深色模式開關")}</div>
+     <div class="extras a3"><span>${T("Cost report", "成本報告")}</span><span>${T("Quality report", "品質報告")}</span><span>${T("Lessons you approve", "由你核准的教訓")}</span></div>
+     <p class="foot a4">${T("GRANADA — named after a city that builds machines in a crater on the Moon.", "GRANADA — 名稱取自一座在月球隕石坑裡製造機械的城市。")}</p>
    </div>`,
 ];
 
 function subtitles(text, start, dur, n) {
-  const parts = text.split(/(?<=。)/).filter((s) => s.trim());
+  const parts = text.split(T(/(?<=\.)\s+/, /(?<=。)/)).filter((s) => s.trim());
   const chunks = [];
   for (const p of parts) {
     const last = chunks[chunks.length - 1];
-    if (last && (last + p).length <= 34) chunks[chunks.length - 1] = last + p;
+    if (last && (last + T(" ", "") + p).length <= T(78, 34)) chunks[chunks.length - 1] = last + T(" ", "") + p;
     else chunks.push(p);
   }
   const totalLen = chunks.reduce((a, c) => a + c.length, 0);
@@ -219,7 +267,7 @@ const anim = timing
       L.push(`tl.from("${S} .mini", { opacity: 0, duration: 0.25, stagger: 0.06 }, ${at(1.3)});`);
     }
     if (n === 4) {
-      const step = Math.round(((dur - 3.2) / 28) * 100) / 100;
+      const step = Math.round(((dur - 3.2) / FEATURE.length) * 100) / 100;
       L.push(`tl.fromTo("${S} .st", { opacity: 0.18 }, { opacity: 1, duration: 0.25, stagger: ${step} }, ${at(1.2)});`);    }
     if (n === 5) {
       const step = r1((dur - 4) / 6);
@@ -271,10 +319,10 @@ const html = `<!doctype html>
       .sub { font-family:var(--mono); font-weight:600; font-size:44px; letter-spacing:10px; color:var(--line); margin:24px 0 0; }
       .sub span { padding:0 14px; }
       .globe { position:absolute; top:150px; right:230px; width:260px; height:260px; }
-      .crater { position:absolute; left:0; bottom:150px; width:1920px; height:470px; transform:scale(.86); transform-origin:50% 100%; }
+      .crater { position:absolute; left:0; bottom:190px; width:1920px; height:470px; transform:scale(.86); transform-origin:50% 100%; }
       .crater .draw { stroke-dasharray:1; }
       .crater text { font-family:var(--mono); font-size:22px; font-weight:600; fill:var(--hi); letter-spacing:2px; }
-      .crater text.s { font-weight:400; font-size:18px; fill:var(--dim); }
+      .crater text.s { font-weight:400; font-size:${T(15, 18)}px; fill:var(--dim); }
       .tb { position:absolute; right:40px; bottom:40px; border-collapse:collapse; font-size:16px; letter-spacing:2px; background:var(--navy); }
       .tb td { border:1px solid var(--rule); padding:8px 16px; color:var(--dim); }
       .tb td + td { color:var(--hi); font-weight:600; }
@@ -285,18 +333,18 @@ const html = `<!doctype html>
       .num { font-family:var(--cond); font-weight:300; font-size:72px; color:var(--line); line-height:1; }
       .box h3 { font-size:34px; font-weight:600; color:var(--hi); margin:22px 0 16px; }
       .box p { font-size:25px; line-height:1.65; color:var(--ink); margin:0; }
-      .tracks { display:flex; flex-direction:column; gap:20px; }
-      .track { border:1px solid var(--rule); background:var(--navy2); padding:18px 36px 22px; }
-      .tn { font-size:40px; font-weight:600; color:var(--warn); display:flex; align-items:baseline; gap:28px; }
-      .tn code { font-family:var(--mono); font-size:24px; font-weight:400; color:var(--line); border:1px solid var(--rule2); padding:4px 14px; }
-      .track p { font-size:24px; color:var(--ink); margin:6px 0 12px; }
+      .tracks { display:flex; flex-direction:column; gap:14px; }
+      .track { border:1px solid var(--rule); background:var(--navy2); padding:12px 30px 16px; }
+      .tn { margin-bottom:12px; font-size:34px; font-weight:600; color:var(--warn); display:flex; align-items:baseline; gap:28px; }
+      .tn code { white-space:nowrap; font-family:var(--mono); font-size:24px; font-weight:400; color:var(--line); border:1px solid var(--rule2); padding:4px 14px; }
+      .track p { white-space:nowrap; font-size:21px; font-weight:400; color:var(--ink); margin:0; }
       .chain { display:flex; align-items:center; flex-wrap:nowrap; }
       .mini { font-size:19px; color:var(--ink); border:1px solid var(--warn); background:rgba(255,207,90,.08); padding:6px 12px; position:relative; white-space:nowrap; }
       .mini.h::after { content:""; position:absolute; top:-6px; right:-6px; width:12px; height:12px; border-radius:50%; background:var(--warn); }
       .ln { width:22px; height:1px; background:var(--rule); }
       .more { margin-left:18px; font-size:20px; color:var(--dim); }
-      .board { border:1px solid var(--rule); background:rgba(10,30,56,.6); padding:34px 36px; }
-      .grid7 { display:grid; grid-template-columns:repeat(7, 1fr); grid-template-rows:repeat(4, 86px); gap:26px 30px; }
+      .board { border:1px solid var(--rule); background:rgba(10,30,56,.6); padding:26px 36px; }
+      .grid7 { display:grid; grid-template-columns:repeat(${COLS}, 1fr); grid-template-rows:repeat(5, 74px); gap:18px 30px; }
       .st { position:relative; border:1.5px solid var(--warn); background:rgba(255,207,90,.10); padding:10px 14px; font-size:21px; white-space:nowrap; color:var(--hi); display:flex; flex-direction:column; justify-content:center; gap:6px; }
       .st .no { font-size:15px; color:var(--dim); letter-spacing:1px; }
       .st.tool { border:1.5px dashed var(--line); background:rgba(124,200,255,.10); }
@@ -307,15 +355,17 @@ const html = `<!doctype html>
       .lg { display:inline-block; width:34px; height:18px; vertical-align:middle; margin-right:12px; border:1.5px solid var(--warn); }
       .lg.tool { border:1.5px dashed var(--line); } .lg.off { border:1.5px dashed var(--rule2); }
       .checks { display:flex; flex-direction:column; border-top:1px solid var(--rule); }
-      .ck { display:grid; grid-template-columns:300px 300px 1fr 120px; align-items:center; padding:20px 10px; border-bottom:1px solid var(--rule2); font-size:27px; }
-      .ckk { color:var(--line); font-size:22px; letter-spacing:2px; }
+      .ck { display:grid; grid-template-columns:${T("240px 380px 1fr 110px", "300px 300px 1fr 120px")}; align-items:center; padding:20px 10px; border-bottom:1px solid var(--rule2); font-size:27px; }
+      .ckk { color:var(--line); font-size:${T(19, 22)}px; letter-spacing:${T(1, 2)}px; }
       .cka { color:var(--hi); font-weight:600; white-space:nowrap; }
-      .ckb { color:var(--ink); font-size:23px; }
+      .ckb { color:var(--ink); font-size:${T(21, 23)}px; white-space:nowrap; }
       .pass { justify-self:end; color:var(--navy); background:var(--ok); font-weight:600; font-size:20px; letter-spacing:3px; padding:6px 14px; }
       .warnline { margin:30px 0 0; font-size:30px; color:var(--warn); letter-spacing:2px; }
       .warnline span { padding:0 10px; }
       .split6 { display:flex; gap:80px; }
       .split6 .left { flex:1; }
+      .split6 .h2 { font-size:${T(76, 96)}px; }
+      .split6 .lead { font-size:${T(25, 27)}px; }
       .cmd { border:1px solid var(--rule); background:var(--navy2); padding:20px 26px; font-size:22px; color:var(--ink); }
       .sheet { width:740px; flex:none; margin-top:10px; background:var(--navy2); border:1.5px solid var(--line); padding:26px 28px 18px; transform:rotate(-2deg);
         box-shadow: 18px 18px 0 var(--navy3); }
@@ -334,7 +384,7 @@ const html = `<!doctype html>
       .extras { display:flex; gap:20px; margin-top:34px; }
       .extras span { font-size:23px; border:1px solid var(--rule); padding:10px 22px; color:var(--line); }
       .foot { margin-top:40px; font-size:21px; color:var(--dim); letter-spacing:2px; }
-      .subtitle { position:absolute; bottom:52px; left:260px; right:260px; text-align:center; font-size:34px; line-height:1.5; margin:0; color:var(--hi);
+      .subtitle { position:absolute; bottom:52px; left:${T(300, 260)}px; right:${T(300, 260)}px; text-align:center; font-size:${T(30, 34)}px; line-height:1.5; margin:0; color:var(--hi);
         padding:12px 24px; background:rgba(6,21,40,.88); border:1px solid var(--rule2); letter-spacing:1px; }
     </style>
   </head>
@@ -342,7 +392,7 @@ const html = `<!doctype html>
     <div id="root" data-composition-id="explain" data-width="1920" data-height="1080">
       <div id="frame"></div>
       <div id="brand">GRANADA</div>
-      <div id="nav"><span>運作方式</span><span>產線</span><span>代理安裝</span><span>手動安裝</span><span>GITHUB</span></div>
+      <div id="nav">${T(list("HOW_IT_WORKS TRACKS TOOLS AGENT_SETUP INSTALL GITHUB"), list("運作方式 產線 工具 代理安裝 手動安裝 GITHUB")).map((x) => `<span>${x.replace(/_/g, " ")}</span>`).join("")}</div>
       ${[[120, 300], [1700, 160], [880, 110], [1500, 520], [320, 640], [1800, 760], [640, 220]].map(([x, y]) => `<span class="star" style="left:${x}px;top:${y}px"></span>`).join("")}
 ${clips}
     </div>
