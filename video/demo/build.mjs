@@ -329,7 +329,7 @@ const html = `<!doctype html>
       .hosts { display:flex; gap:28px; margin-bottom:48px; }
       .hosts span { font-size:30px; font-weight:600; color:var(--hi); padding:16px 34px; border:1px solid var(--line); background:var(--navy2); }
       .three { display:flex; gap:36px; }
-      .box { flex:1; border:1px solid var(--rule); background:var(--navy2); padding:38px 40px 44px; }
+      .box { flex:1; border:1px solid var(--rule); background:var(--navy2); padding:30px 40px 28px; }
       .num { font-family:var(--cond); font-weight:300; font-size:72px; color:var(--line); line-height:1; }
       .box h3 { font-size:34px; font-weight:600; color:var(--hi); margin:22px 0 16px; }
       .box p { font-size:25px; line-height:1.65; color:var(--ink); margin:0; }
