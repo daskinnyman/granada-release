@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Granada</title>
-<meta name="description" content="Granada is a host-native software factory: a one-line intent in, a merge-ready draft pull request out, run by the coding agent already in your CLI (Claude Code, Codex or Cursor).">
+<meta name="description" content="Granada is a host-native software factory: a one-line intent in, a merge-ready draft pull request out, run by the coding agent already in your CLI (Claude Code or Cursor).">
 <meta name="theme-color" content="#061528">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Granada">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Granada: one-line intent in, draft pull request out">
-<meta property="og:description" content="A host-native software factory run by the coding agent already in your CLI: Claude Code, Codex or Cursor.">
+<meta property="og:description" content="A host-native software factory run by the coding agent already in your CLI: Claude Code or Cursor.">
 <meta property="og:url" content="https://daskinnyman.github.io/granada-release/">
 <meta property="og:image" content="https://daskinnyman.github.io/granada-release/og.png">
 <meta property="og:image:width" content="1200">
@@ -67,7 +67,7 @@
   <div class="hero-copy">
     <p class="sheetline">Sheet 01 · General arrangement · <span>host-native software factory</span></p>
     <h1>GRANADA<small>Intent → draft pull request</small></h1>
-    <p class="lede">You type one line. The coding agent already in your CLI (<b>Claude Code</b>, <b>Codex</b> or <b>Cursor</b>) takes it down a fixed track of stations. At the end of the track is a merge-ready draft pull request.</p>
+    <p class="lede">You type one line. The coding agent already in your CLI (<b>Claude Code</b> or <b>Cursor</b>) takes it down a fixed track of stations. At the end of the track is a merge-ready draft pull request.</p>
     <div class="cta">
       <a class="btn" href="#setup">Set up with your agent</a>
       <a class="btn ghost" href="#install">Install by hand</a>
@@ -137,7 +137,7 @@
 
     <div class="roles">
       <div class="role"><h3><span>01</span>Granada owns the track</h3><p>Which station comes next, what each station must hand back, and the checks every answer has to pass. It records the run.</p></div>
-      <div class="role"><h3><span>02</span>Your agent does the thinking</h3><p>At each agent station, the agent in Claude Code, Codex or Cursor writes the answer. An answer that fails its check goes back to the agent.</p></div>
+      <div class="role"><h3><span>02</span>Your agent does the thinking</h3><p>At each agent station, the agent in Claude Code or Cursor writes the answer. An answer that fails its check goes back to the agent.</p></div>
       <div class="role"><h3><span>03</span>Tool stations run on their own</h3><p>Worktree, tests, ship checks, quality, mutation, drift, merge and forge. Granada runs these itself.</p></div>
     </div>
   </div>
@@ -268,7 +268,7 @@ granada run resume --run-id &lt;id&gt; --from &lt;station&gt;</code></pre></div>
       <p class="secno">Sheet 07 · Cockpit</p>
       <h2>Watch the factory from Claude Code.</h2>
       <p class="sub">In Claude Code, <code>/granada</code> opens a pane with every active run: its stations in six zones, the current station and its tasks, elapsed time and cost. When nothing runs, it shows what shipped and what waits for you. A toast tells you when a pull request ships.</p>
-      <p class="sub">The pane never advances a run. Its action keys only fill your prompt; you press Enter. <code>granada host sync</code> installs it; <code>--no-mod</code> leaves it out. Codex and Cursor do not have it.</p>
+      <p class="sub">The pane never advances a run. Its action keys only fill your prompt; you press Enter. <code>granada host sync</code> installs it; <code>--no-mod</code> leaves it out. Cursor does not have it.</p>
     </div>
     <figure class="page" aria-label="The cockpit pane in Claude Code">
       <div class="term">
@@ -395,10 +395,9 @@ granada quality report --track feature</code></pre>
 
     <div class="tabs" role="tablist" aria-label="Host CLI">
       <button role="tab" type="button" id="tab-claude" aria-controls="panel-host" aria-selected="true" data-note="Start Claude Code in your repository and paste the line. After sync, Claude Code may ask you to approve the granada MCP server. Approve it.">Claude Code</button>
-      <button role="tab" type="button" id="tab-codex" aria-controls="panel-host" aria-selected="false" data-note="Start Codex in your repository and paste the line. Sync writes .codex/config.toml and .codex/hooks.json for Codex.">Codex</button>
       <button role="tab" type="button" id="tab-cursor" aria-controls="panel-host" aria-selected="false" data-note="Open your repository in Cursor and paste the line into the agent chat. Sync writes .cursor/mcp.json for Cursor.">Cursor</button>
     </div>
-    <p class="tabnote" id="panel-host" role="tabpanel" aria-live="polite">Start your host CLI in your repository and paste the line. Claude Code, Codex and Cursor all work.</p>
+    <p class="tabnote" id="panel-host" role="tabpanel" aria-live="polite">Start your host CLI in your repository and paste the line. Claude Code and Cursor both work.</p>
 
     <p class="sub small">If your agent cannot fetch web pages, paste the full prompt instead:</p>
     <div class="doc">
@@ -468,7 +467,7 @@ Do not use sudo.
     <div class="reqs">
       <div><small>Required</small><b>Node.js 22.12+</b>Granada is a Node CLI. You need Node also when you install with Homebrew or curl.</div>
       <div><small>Required</small><b>A git repository</b>Bootstrap can start from an empty folder, after <code>git init</code>.</div>
-      <div><small>Required</small><b>One host CLI</b>Claude Code, Codex, Cursor</div>
+      <div><small>Required</small><b>One host CLI</b>Claude Code, Cursor</div>
       <div><small>Optional</small><b>GitHub CLI (gh)</b>For GitHub draft pull requests.</div>
     </div>
 
@@ -527,7 +526,7 @@ granada host doctor</code></pre></div>
       </div>
       <div>
         <p class="secno">Build</p>
-        <ul><li>Version 0.12.119</li><li>Node.js 22.12+</li><li>Claude Code · Codex · Cursor</li></ul>
+        <ul><li>Version 0.12.119</li><li>Node.js 22.12+</li><li>Claude Code · Cursor</li></ul>
       </div>
     </div>
   </div>

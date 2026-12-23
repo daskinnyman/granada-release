@@ -3,7 +3,7 @@
 **English** · [繁體中文](README.zh-Hant.md) · [Website](https://daskinnyman.github.io/granada-release/)
 
 A host-native software factory. You type one line of intent. The coding agent
-already in your CLI (Claude Code, Codex or Cursor) takes it down a fixed track
+already in your CLI (Claude Code or Cursor) takes it down a fixed track
 of stations. At the end of the track is a merge-ready draft pull request.
 
 https://github.com/user-attachments/assets/f7757fb8-f22f-4018-8ffb-7a45728ed1af
@@ -51,7 +51,7 @@ turn repeated failures from earlier runs into lessons that you approve.
 
 ## Install
 
-Needs Node.js 22.12+ and one host CLI: Claude Code, Codex or Cursor.
+Needs Node.js 22.12+ and one host CLI: Claude Code or Cursor.
 
 ### Let your agent set it up
 

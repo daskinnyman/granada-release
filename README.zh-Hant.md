@@ -3,7 +3,7 @@
 [English](README.md) · **繁體中文** · [網站](https://daskinnyman.github.io/granada-release/zh/)
 
 在你的 CLI 裡執行的軟體工廠。你輸入一行需求，你 CLI 裡已有的 AI 程式代理（Claude
-Code、Codex 或 Cursor）帶著它走過一條固定的工作站產線。產線的終點是一個可合併的
+Code 或 Cursor）帶著它走過一條固定的工作站產線。產線的終點是一個可合併的
 draft pull request。
 
 https://github.com/user-attachments/assets/c19a5412-eb33-4f3a-9e45-85c35d8fd7c2
@@ -45,7 +45,7 @@ Granada 也會記錄每次執行的成本和每個工作站的表現，並能把
 
 ## 安裝
 
-需要 Node.js 22.12 以上，以及一個主機 CLI：Claude Code、Codex 或 Cursor。
+需要 Node.js 22.12 以上，以及一個主機 CLI：Claude Code 或 Cursor。
 
 ### 讓你的代理幫你安裝
 
