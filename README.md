@@ -6,7 +6,7 @@ A host-native software factory. You type one line of intent. The coding agent
 already in your CLI (Claude Code or Cursor) takes it down a fixed track
 of stations. At the end of the track is a merge-ready draft pull request.
 
-https://github.com/user-attachments/assets/f7757fb8-f22f-4018-8ffb-7a45728ed1af
+https://github.com/user-attachments/assets/c12bb071-2c16-4b8d-bab2-9abf45916b95
 
 This repository holds Granada's public install artifacts (the Homebrew
 formula, the curl installer and the website). The source repository is

@@ -6,7 +6,7 @@
 Code 或 Cursor）帶著它走過一條固定的工作站產線。產線的終點是一個可合併的
 draft pull request。
 
-https://github.com/user-attachments/assets/c19a5412-eb33-4f3a-9e45-85c35d8fd7c2
+https://github.com/user-attachments/assets/74714990-d477-486f-a81c-002b347a102e
 
 這個儲存庫放的是 Granada 公開的安裝檔案（Homebrew formula、curl 安裝腳本和網站）。
 原始碼儲存庫不公開。
