@@ -36,6 +36,8 @@ fi
 
 command -v node >/dev/null 2>&1 || die "Node.js ${MIN_NODE_MAJOR}.${MIN_NODE_MINOR}+ is required"
 command -v npm >/dev/null 2>&1 || die "npm is required (ships with Node.js)"
+# The install itself needs no git, so this only says it.
+command -v git >/dev/null 2>&1 || log "git was not found on PATH, and Granada needs it to run: install git too"
 
 node -e "const [ma, mi] = process.versions.node.split('.').map(Number);
 if (ma < ${MIN_NODE_MAJOR} || (ma === ${MIN_NODE_MAJOR} && mi < ${MIN_NODE_MINOR})) {
